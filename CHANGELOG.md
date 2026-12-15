@@ -2,6 +2,20 @@
 
 All notable changes to Mean Colors are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.0 (2026-12-15)
+
+### Changed
+
+- Grid sizes switch instantly: each photo's pixels are read once into a prefix-sum index covering every size from 2 × 2 to 32 × 32. On a 12-megapixel photo a slider step went from about 280 ms to under 30 ms.
+- Averages use exact integer sums, so results never depend on the order pixels are added. Results are identical to before, apart from rare one-digit rounding ties.
+- The donation section no longer names a charity. It suggests a primate sanctuary of your choice and links to the Global Federation of Animal Sanctuaries' accredited list. The Terms spell out that it's only a suggestion, with no affiliation, endorsement or liability.
+- Dependencies: React 19.3, TypeScript 7, Vite 8.4, Oxlint 1.97, actions/checkout and actions/setup-node v7.
+- `npm run lint` fails on any warning.
+
+### Fixed
+
+- Several React patterns that could cause extra renders: state set inside effects, refs written during render.
+
 ## 1.1.0 (2026-12-15)
 
 ### Added
