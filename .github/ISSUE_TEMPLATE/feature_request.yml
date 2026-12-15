@@ -1,0 +1,11 @@
+name: Idea
+description: Suggest an improvement.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: The problem first, then the idea. Mean Colors stays small, private and backend-free, so ideas that fit that go furthest.
+    validations:
+      required: true
