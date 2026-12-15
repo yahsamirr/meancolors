@@ -141,25 +141,9 @@ Deploying under your own domain? Update `SITE` in [`src/config.ts`](src/config.t
 
 ## Configure
 
-Everything a fork would change is in [`src/config.ts`](src/config.ts): the site name, URL, repository and author, and where the donate button points.
+Everything a fork would change is in [`src/config.ts`](src/config.ts): the site name, URL, repository and author, and where the donation link points.
 
-The footer's **Donate to monkeys** button links straight to the [International Primate Protection League](https://ippl.org). The app never handles money, and Mean Colors isn't affiliated with the charity.
-
-<details>
-<summary>Other primate charities you could point it at</summary>
-
-<br />
-
-| Charity | Where | Link |
-|---|---|---|
-| International Primate Protection League | US 501(c)(3): gibbon sanctuary and grants worldwide | [ippl.org](https://ippl.org/donate/) |
-| Primate Rescue Center | Kentucky, US: lifetime care for monkeys and chimpanzees | [primaterescue.org](https://primaterescue.org) |
-| Monkey World Ape Rescue Centre | Dorset, UK | [monkeyworld.org](https://monkeyworld.org) |
-| Jane Goodall Institute | Global, chimpanzees | [janegoodall.org](https://janegoodall.org) |
-
-Check a charity's page is current before you switch.
-
-</details>
+The footer suggests donating to a primate sanctuary of the visitor's own choice, and links to the list of accredited sanctuaries kept by the [Global Federation of Animal Sanctuaries](https://sanctuaryfederation.org/). It's only a suggestion: the app never handles money, names no charity, and isn't affiliated with any. Change or remove it in `DONATION` in [`src/config.ts`](src/config.ts).
 
 ## Privacy and security
 

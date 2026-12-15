@@ -80,8 +80,8 @@ function Privacy() {
 
       <h2>External links</h2>
       <p>
-        The donation button links to the {DONATION.org}'s website. I don't
-        receive any data about whether or how much you donate.
+        The donation suggestion links to the website of the {DONATION.directory}.
+        I don't receive any data about whether, where or how much you donate.
       </p>
 
       <h2>Changes &amp; contact</h2>
@@ -158,13 +158,32 @@ function Terms() {
         Instagram, X, Bluesky or any other company named on this site.
       </p>
 
-      <h2>7. Donations</h2>
+      <h2>7. Donations are only a suggestion</h2>
       <p>
-        The donate button links straight to the {DONATION.org}. {SITE.name} isn't
-        affiliated with or endorsed by them, and {SITE.author} receives no money,
-        commission or data from it. Whether a donation is tax-deductible is between
-        you and the charity.
+        The footer suggests donating to a primate sanctuary and links to a list of
+        accredited sanctuaries kept by the {DONATION.directory}. That's a suggestion,
+        not a recommendation of any particular organization.
       </p>
+      <ul>
+        <li>
+          {SITE.name} doesn't collect, process or receive donations, and{" "}
+          {SITE.author} gets no money, commission or data from them.
+        </li>
+        <li>
+          {SITE.name} isn't affiliated with, and doesn't vet, endorse or speak for,
+          any charity, sanctuary or directory, including the one linked.
+        </li>
+        <li>
+          Any donation is your own decision, made directly with the organization you
+          choose. Please research it first. Whether a gift is tax-deductible is
+          between you and that organization.
+        </li>
+        <li>
+          To the fullest extent the law allows, {SITE.author} isn't responsible or
+          liable for any organization's conduct, its use of donations, or anything
+          that comes from a donation you choose to make.
+        </li>
+      </ul>
 
       <h2>8. Limits</h2>
       <p>

@@ -11,15 +11,14 @@ export const SITE = {
 } as const;
 
 /**
- * Where the “Donate to monkeys” link goes. Nobody here sees a cent —
- * it links straight to the charity. See README for alternatives.
+ * The footer's donation suggestion. It deliberately names no charity: it links
+ * to a directory of accredited sanctuaries so people choose for themselves.
+ * Mean Colors never handles money. Forks can point it anywhere.
  */
 export const DONATION = {
-  org: "International Primate Protection League",
-  short: "IPPL",
-  url: "https://ippl.org/donate/",
-  blurb:
-    "A 501(c)(3) that runs a gibbon sanctuary and funds primate rescue centers around the world.",
+  directory: "Global Federation of Animal Sanctuaries",
+  url: "https://sanctuaryfederation.org/",
+  label: "Find a sanctuary",
 } as const;
 
 /** public/logo.svg (μ + wordmark lockup): viewBox width ÷ height, and where the baseline sits (0 = top, 1 = bottom). */

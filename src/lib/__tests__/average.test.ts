@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { averageFromImageData, resolveSampleSize, spatialAverages } from "../average";
+import {
+  averageFromImageData,
+  buildGridIndex,
+  resolveSampleSize,
+  spatialAverages,
+  spatialAveragesFromIndex,
+} from "../average";
 
 const px = (...rgba: number[][]) => new Uint8ClampedArray(rgba.flat());
 
@@ -52,5 +58,42 @@ describe("resolveSampleSize", () => {
     expect(() => resolveSampleSize(0, 10)).toThrow();
     expect(() => resolveSampleSize(Number.NaN, 10)).toThrow();
     expect(() => resolveSampleSize(9000, 10)).toThrow();
+  });
+});
+
+describe("grid index", () => {
+  // Deterministic pseudo-random image with some transparent and partly transparent pixels.
+  function noise(width: number, height: number, seed = 7) {
+    let s = seed;
+    const rand = () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
+    const data = new Uint8ClampedArray(width * height * 4);
+    for (let i = 0; i < data.length; i += 4) {
+      data[i] = rand() * 256;
+      data[i + 1] = rand() * 256;
+      data[i + 2] = rand() * 256;
+      const t = rand();
+      data[i + 3] = t < 0.1 ? 0 : t < 0.3 ? rand() * 256 : 255;
+    }
+    return data;
+  }
+
+  it("matches the per-pixel grid means for every size from 1 to 32", () => {
+    for (const [w, h] of [[97, 61], [40, 40], [33, 7]]) {
+      const data = noise(w, h);
+      const index = buildGridIndex(data, w, h);
+      for (let n = 1; n <= 32; n += 1) {
+        const fast = spatialAveragesFromIndex(index, n, n);
+        const slow = spatialAverages(data, w, h, n, n);
+        expect(fast.map((c) => [c.average.hex, c.opaquePixels])).toEqual(
+          slow.map((c) => [c.average.hex, c.opaquePixels])
+        );
+      }
+    }
+  });
+
+  it("refuses grid sizes beyond what it was built for", () => {
+    const data = noise(50, 50);
+    const index = buildGridIndex(data, 50, 50, 8);
+    expect(() => spatialAveragesFromIndex(index, 9, 9)).toThrow();
   });
 });

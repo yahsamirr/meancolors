@@ -1736,6 +1736,12 @@ input[type="range"] {
   color: var(--mute);
 }
 
+.donate-copy .donate-note {
+  margin-top: var(--s2);
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
 .donate-copy strong {
   color: var(--ink-2);
   font-weight: 600;

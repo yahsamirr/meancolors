@@ -1,4 +1,4 @@
-import { useMemo, type ReactNode } from "react";
+import { useDeferredValue, useMemo, type ReactNode } from "react";
 import { copyText } from "../lib/share";
 import type { AnalysisResult } from "../types/color";
 import { IconCopy } from "./Icons";
@@ -47,8 +47,11 @@ function highlight(line: string): ReactNode[] {
 }
 
 /** The calculation, shown as a scrollable code panel. */
-export function DeveloperFluff({ result, className = "" }: CodeBoxProps) {
+export function DeveloperFluff({ result: liveResult, className = "" }: CodeBoxProps) {
   const toast = useToast();
+  // The JSON can run to a thousand highlighted lines. Render it at low priority
+  // so dragging the grid slider stays smooth; it catches up when you pause.
+  const result = useDeferredValue(liveResult);
   const { image, sampling } = result;
   const lines = useMemo(() => formatResult(result).split("\n"), [result]);
 
@@ -65,7 +68,7 @@ export function DeveloperFluff({ result, className = "" }: CodeBoxProps) {
           type="button"
           className="codebox-copy"
           onClick={async () => {
-            const ok = await copyText(JSON.stringify(result, null, 2));
+            const ok = await copyText(JSON.stringify(liveResult, null, 2));
             toast(ok ? "Copied calculation JSON" : "Couldn't copy");
           }}
         >

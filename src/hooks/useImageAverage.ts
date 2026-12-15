@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { analyzeImageFile } from "../lib/average";
+import { prepareImage, resultFor, type PreparedImage } from "../lib/average";
 import { withTransition } from "../lib/transition";
 import { clampColorName, rgbToHsl } from "../lib/color";
 import {
@@ -62,6 +62,8 @@ export function useImageAverage() {
   const generationRef = useRef(0);
   /** What the current result was computed for, so effects don't redo work. */
   const analyzedRef = useRef<{ file: File; key: string } | null>(null);
+  /** Pixels read once per photo; every mode and grid size is computed from this. */
+  const preparedRef = useRef<{ image: HTMLImageElement; data: PreparedImage } | null>(null);
 
   const runAnalysis = useCallback(
     (
@@ -70,7 +72,10 @@ export function useImageAverage() {
       nextMode: AverageMode,
       nextGrid: number
     ) => {
-      const analysis = analyzeImageFile(image, imageFile, nextMode, nextGrid);
+      if (preparedRef.current?.image !== image) {
+        preparedRef.current = { image, data: prepareImage(image, imageFile) };
+      }
+      const analysis = resultFor(preparedRef.current.data, nextMode, nextGrid);
       analyzedRef.current = { file: imageFile, key: analysisKey(nextMode, nextGrid) };
       setResult(analysis);
       setSelectedCellKey(null);
@@ -95,6 +100,7 @@ export function useImageAverage() {
     setSelectedColor(null);
     setSelectedCellKey(null);
     imageRef.current = null;
+    preparedRef.current = null;
   }, []);
 
   const processFile = useCallback(
