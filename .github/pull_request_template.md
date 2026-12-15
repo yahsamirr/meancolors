@@ -11,3 +11,4 @@
 - [ ] `npm run lint`, `npm test` and `npm run build` pass
 - [ ] Still works with no network requests beyond the page's own files
 - [ ] Checked at phone width (390px) as well as desktop
+- [ ] Updated CHANGELOG.md for anything users will notice
