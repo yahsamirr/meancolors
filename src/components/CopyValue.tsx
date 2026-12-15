@@ -1,6 +1,6 @@
 import { copyText } from "../lib/share";
 import { IconCopy } from "./Icons";
-import { useToast } from "./Toast";
+import { useToast } from "./toastContext";
 
 type CopyValueProps = { label: string; value: string; swatch?: string };
 

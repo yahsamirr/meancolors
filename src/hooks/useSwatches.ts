@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { clampColorName, rgbToHsl } from "../lib/color";
 import { MAX_SWATCHES } from "../lib/limits";
 import type { SelectedColor } from "../types/color";
@@ -9,8 +9,11 @@ function makeId(hex: string) {
 
 export function useSwatches() {
   const [colors, setColors] = useState<SelectedColor[]>([]);
+  // The latest list, for the capacity check in addColor (setColors also guards it).
   const colorsRef = useRef(colors);
-  colorsRef.current = colors;
+  useEffect(() => {
+    colorsRef.current = colors;
+  }, [colors]);
 
   const addColor = useCallback((color: SelectedColor): boolean => {
     if (colorsRef.current.length >= MAX_SWATCHES) {

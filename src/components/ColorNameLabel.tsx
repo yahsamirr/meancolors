@@ -17,10 +17,6 @@ export function ColorNameLabel({ name, hsl, className = "", onRename }: ColorNam
   const label = colorLabel({ name, hsl });
 
   useEffect(() => {
-    if (!editing) setDraft(name ?? "");
-  }, [editing, name]);
-
-  useEffect(() => {
     if (editing) inputRef.current?.select();
   }, [editing]);
 
@@ -62,7 +58,10 @@ export function ColorNameLabel({ name, hsl, className = "", onRename }: ColorNam
       className={`color-name ${className}`.trim()}
       title="Rename"
       aria-label={`${label}. Rename color`}
-      onClick={() => setEditing(true)}
+      onClick={() => {
+        setDraft(name ?? "");
+        setEditing(true);
+      }}
     >
       <span className="color-name-text">{label}</span>
       <IconPencil className="color-name-pencil" size={14} />

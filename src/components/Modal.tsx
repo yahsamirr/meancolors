@@ -25,8 +25,11 @@ export function Modal({ title, hideTitle, onClose, className = "", toolbar, chil
   const titleId = useId();
   const [exiting, setExiting] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  // Always call the latest onClose, without re-running effects when it changes.
   const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   const close = useCallback(() => {
     setExiting((was) => {

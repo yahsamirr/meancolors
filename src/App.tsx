@@ -3,7 +3,7 @@ import { AppHeader } from "./components/AppHeader";
 import { Footer } from "./components/Footer";
 import { LegalPage } from "./components/LegalPage";
 import { ShareSheet } from "./components/ShareSheet";
-import { useToast } from "./components/Toast";
+import { useToast } from "./components/toastContext";
 import { SITE } from "./config";
 import { useSwatches } from "./hooks/useSwatches";
 import { useImageAverage } from "./hooks/useImageAverage";

@@ -1,14 +1,6 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useMemo, useRef, useState, type ReactNode } from "react";
+import { ToastContext, type ToastAction, type ToastFn } from "./toastContext";
 
-type ToastAction = { label: string; onClick: () => void };
 type ToastItem = {
   id: number;
   key?: string;
@@ -17,20 +9,6 @@ type ToastItem = {
   action?: ToastAction;
   leaving?: boolean;
 };
-type ToastOptions = {
-  swatch?: string;
-  action?: ToastAction;
-  duration?: number;
-  /** Toasts sharing a key replace each other instead of stacking. */
-  key?: string;
-};
-type ToastFn = (message: string, options?: ToastOptions) => void;
-
-const ToastContext = createContext<ToastFn>(() => undefined);
-
-export function useToast() {
-  return useContext(ToastContext);
-}
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<ToastItem[]>([]);

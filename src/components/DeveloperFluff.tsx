@@ -2,7 +2,7 @@ import { useDeferredValue, useMemo, type ReactNode } from "react";
 import { copyText } from "../lib/share";
 import type { AnalysisResult } from "../types/color";
 import { IconCopy } from "./Icons";
-import { useToast } from "./Toast";
+import { useToast } from "./toastContext";
 
 type CodeBoxProps = { result: AnalysisResult; className?: string };
 

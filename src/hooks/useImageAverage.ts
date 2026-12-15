@@ -31,10 +31,6 @@ function createSelectedColor(
   };
 }
 
-function analysisKey(mode: AverageMode, grid: number) {
-  return mode === "spatial" ? `spatial-${grid}` : "global";
-}
-
 function clearPreviewState(
   objectUrlRef: { current: string | null },
   objectUrl: string | null
@@ -60,8 +56,6 @@ export function useImageAverage() {
   const imageRef = useRef<HTMLImageElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
   const generationRef = useRef(0);
-  /** What the current result was computed for, so effects don't redo work. */
-  const analyzedRef = useRef<{ file: File; key: string } | null>(null);
   /** Pixels read once per photo; every mode and grid size is computed from this. */
   const preparedRef = useRef<{ image: HTMLImageElement; data: PreparedImage } | null>(null);
 
@@ -76,7 +70,6 @@ export function useImageAverage() {
         preparedRef.current = { image, data: prepareImage(image, imageFile) };
       }
       const analysis = resultFor(preparedRef.current.data, nextMode, nextGrid);
-      analyzedRef.current = { file: imageFile, key: analysisKey(nextMode, nextGrid) };
       setResult(analysis);
       setSelectedCellKey(null);
       setSelectedColor(
@@ -176,19 +169,6 @@ export function useImageAverage() {
   );
 
   useEffect(() => {
-    if (!imageRef.current || !file) return;
-    const done = analyzedRef.current;
-    if (done && done.file === file && done.key === analysisKey(mode, gridSize)) return;
-    try {
-      runAnalysis(imageRef.current, file, mode, gridSize);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Could not analyze that image"
-      );
-    }
-  }, [file, gridSize, mode, runAnalysis]);
-
-  useEffect(() => {
     return () => {
       generationRef.current += 1;
       if (objectUrlRef.current) {
@@ -223,6 +203,20 @@ export function useImageAverage() {
     [file, gridSize, runAnalysis]
   );
 
+  /** Change the grid size. Reads from the cached index, so it's instant. */
+  const changeGridSize = useCallback(
+    (nextGrid: number) => {
+      setGridSize(nextGrid);
+      if (!imageRef.current || !file || mode !== "spatial") return;
+      try {
+        runAnalysis(imageRef.current, file, mode, nextGrid);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Could not analyze that image");
+      }
+    },
+    [file, mode, runAnalysis]
+  );
+
   const selectCell = useCallback(
     (col: number, row: number, rgb: Rgb, hex: string) => {
       setSelectedCellKey(`${col},${row}`);
@@ -253,7 +247,7 @@ export function useImageAverage() {
     mode,
     setMode: changeMode,
     gridSize,
-    setGridSize,
+    setGridSize: changeGridSize,
     file,
     previewUrl,
     result,

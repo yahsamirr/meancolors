@@ -24,7 +24,7 @@ import {
   IconX,
 } from "./Icons";
 import { Modal } from "./Modal";
-import { useToast } from "./Toast";
+import { useToast } from "./toastContext";
 
 type ShareSheetProps = {
   colors: SelectedColor[];
@@ -41,7 +41,10 @@ export function ShareSheet({ colors, onClose }: ShareSheetProps) {
       : { kind: "palette", label: "Sheet", hint: "Grid" },
   ];
   const [kind, setKind] = useState<ExportKind>("story");
-  const [file, setFile] = useState<File | null>(null);
+  // The rendered image remembers what it was rendered for, so a stale one
+  // (after switching format) is never shared while the new one renders.
+  const [rendered, setRendered] = useState<{ file: File; kind: ExportKind; colors: SelectedColor[] } | null>(null);
+  const file = rendered && rendered.kind === kind && rendered.colors === colors ? rendered.file : null;
   const [preview, setPreview] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const canNativeShare = typeof navigator !== "undefined" && "share" in navigator;
@@ -52,12 +55,11 @@ export function ShareSheet({ colors, onClose }: ShareSheetProps) {
   useEffect(() => {
     let cancelled = false;
     let url: string | null = null;
-    setFile(null);
     renderPng(kind, colors)
       .then((next) => {
         if (cancelled) return;
         url = URL.createObjectURL(next);
-        setFile(next);
+        setRendered({ file: next, kind, colors });
         setPreview(url);
       })
       .catch(() => {

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { EnlargeOverlay, type EnlargeTarget } from "../components/EnlargeOverlay";
 import { IconArrowRight, IconCode, IconDownload, IconShare, IconTrash } from "../components/Icons";
 import { SwatchCard } from "../components/SwatchCard";
-import { useToast } from "../components/Toast";
+import { useToast } from "../components/toastContext";
 import { downloadFile, renderPng } from "../lib/exportPng";
 import { copyText, paletteToCss } from "../lib/share";
 import type { SelectedColor } from "../types/color";

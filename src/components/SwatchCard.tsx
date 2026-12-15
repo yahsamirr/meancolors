@@ -4,7 +4,7 @@ import type { SelectedColor } from "../types/color";
 import { ColorNameLabel } from "./ColorNameLabel";
 import { IconCopy, IconExpand, IconTrash } from "./Icons";
 import { PantoneChip } from "./PantoneChip";
-import { useToast } from "./Toast";
+import { useToast } from "./toastContext";
 
 type SwatchCardProps = {
   color: SelectedColor;
