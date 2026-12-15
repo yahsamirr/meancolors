@@ -27,12 +27,12 @@ export function Footer({ onNavigate }: FooterProps) {
           <h2 id="donate-title">Like it? Help some monkeys.</h2>
           <p>
             {SITE.name} is free, with no ads or accounts. If it saved you some time,
-            consider donating to a primate sanctuary of your choice.
+            consider a few dollars to the <strong>{DONATION.org}</strong>,{" "}
+            {DONATION.blurb}.
           </p>
           <p className="donate-note">
-            Just a suggestion. {SITE.name} takes no money and isn't affiliated with any
-            charity. The link goes to a list of accredited sanctuaries kept by the{" "}
-            {DONATION.directory}.
+            Just a suggestion. {SITE.name} takes no money and isn't affiliated with{" "}
+            {DONATION.short}. Give wherever you like.
           </p>
         </div>
         <a

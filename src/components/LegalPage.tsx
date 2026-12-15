@@ -80,7 +80,7 @@ function Privacy() {
 
       <h2>External links</h2>
       <p>
-        The donation suggestion links to the website of the {DONATION.directory}.
+        The donation suggestion links to the {DONATION.org}'s website.
         I don't receive any data about whether, where or how much you donate.
       </p>
 
@@ -160,9 +160,9 @@ function Terms() {
 
       <h2>7. Donations are only a suggestion</h2>
       <p>
-        The footer suggests donating to a primate sanctuary and links to a list of
-        accredited sanctuaries kept by the {DONATION.directory}. That's a suggestion,
-        not a recommendation of any particular organization.
+        The footer suggests donating to the {DONATION.org} and links to its
+        website. That's only a suggestion. You're welcome to give anywhere, or
+        not at all.
       </p>
       <ul>
         <li>
@@ -171,7 +171,7 @@ function Terms() {
         </li>
         <li>
           {SITE.name} isn't affiliated with, and doesn't vet, endorse or speak for,
-          any charity, sanctuary or directory, including the one linked.
+          the {DONATION.org} or any other charity.
         </li>
         <li>
           Any donation is your own decision, made directly with the organization you

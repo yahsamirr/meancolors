@@ -2,6 +2,12 @@
 
 All notable changes to Mean Colors are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.2.1 (2026-12-15)
+
+### Changed
+
+- The donation suggestion names the International Primate Protection League again, with a visible note that it's just a suggestion and Mean Colors isn't affiliated with IPPL. The Terms keep every protection: no money or data, no affiliation or endorsement, your own decision, no liability.
+
 ## 1.2.0 (2026-12-15)
 
 ### Changed

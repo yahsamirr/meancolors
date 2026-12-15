@@ -11,14 +11,16 @@ export const SITE = {
 } as const;
 
 /**
- * The footer's donation suggestion. It deliberately names no charity: it links
- * to a directory of accredited sanctuaries so people choose for themselves.
- * Mean Colors never handles money. Forks can point it anywhere.
+ * The footer's donation suggestion. It's only a suggestion: the link goes
+ * straight to the charity, and Mean Colors never handles money or data.
+ * Forks can point it anywhere.
  */
 export const DONATION = {
-  directory: "Global Federation of Animal Sanctuaries",
-  url: "https://sanctuaryfederation.org/",
-  label: "Find a sanctuary",
+  org: "International Primate Protection League",
+  short: "IPPL",
+  url: "https://ippl.org/donate/",
+  blurb: "which runs a gibbon sanctuary",
+  label: "Donate to monkeys",
 } as const;
 
 /** public/logo.svg (μ + wordmark lockup): viewBox width ÷ height, and where the baseline sits (0 = top, 1 = bottom). */

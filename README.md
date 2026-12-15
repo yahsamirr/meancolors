@@ -143,7 +143,7 @@ Deploying under your own domain? Update `SITE` in [`src/config.ts`](src/config.t
 
 Everything a fork would change is in [`src/config.ts`](src/config.ts): the site name, URL, repository and author, and where the donation link points.
 
-The footer suggests donating to a primate sanctuary of the visitor's own choice, and links to the list of accredited sanctuaries kept by the [Global Federation of Animal Sanctuaries](https://sanctuaryfederation.org/). It's only a suggestion: the app never handles money, names no charity, and isn't affiliated with any. Change or remove it in `DONATION` in [`src/config.ts`](src/config.ts).
+The footer suggests donating to the [International Primate Protection League](https://ippl.org/donate/), which runs a gibbon sanctuary. It's only a suggestion: the link goes straight to the charity, the app never handles money, and Mean Colors isn't affiliated with IPPL. Change or remove it in `DONATION` in [`src/config.ts`](src/config.ts).
 
 ## Privacy and security
 
