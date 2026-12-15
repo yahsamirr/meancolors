@@ -62,9 +62,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="toasts" role="status" aria-live="polite">
         {items.map((t) => (
-          <div key={t.id} className={`toast${t.leaving ? " is-leaving" : ""}`}>
+          <div
+            key={t.id}
+            className={`toast${t.swatch ? " has-swatch" : ""}${t.action ? " has-action" : ""}${t.leaving ? " is-leaving" : ""}`}
+          >
             {t.swatch ? (
-              <span className="toast-swatch" style={{ background: t.swatch }} />
+              <span className="toast-swatch" style={{ background: t.swatch }} aria-hidden="true" />
             ) : null}
             <span className="toast-msg">{t.message}</span>
             {t.action ? (

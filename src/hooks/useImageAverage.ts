@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { analyzeImageFile } from "../lib/average";
+import { withTransition } from "../lib/transition";
 import { clampColorName, rgbToHsl } from "../lib/color";
 import {
   validateImageDimensions,
@@ -30,6 +31,10 @@ function createSelectedColor(
   };
 }
 
+function analysisKey(mode: AverageMode, grid: number) {
+  return mode === "spatial" ? `spatial-${grid}` : "global";
+}
+
 function clearPreviewState(
   objectUrlRef: { current: string | null },
   objectUrl: string | null
@@ -55,6 +60,8 @@ export function useImageAverage() {
   const imageRef = useRef<HTMLImageElement | null>(null);
   const objectUrlRef = useRef<string | null>(null);
   const generationRef = useRef(0);
+  /** What the current result was computed for, so effects don't redo work. */
+  const analyzedRef = useRef<{ file: File; key: string } | null>(null);
 
   const runAnalysis = useCallback(
     (
@@ -64,6 +71,7 @@ export function useImageAverage() {
       nextGrid: number
     ) => {
       const analysis = analyzeImageFile(image, imageFile, nextMode, nextGrid);
+      analyzedRef.current = { file: imageFile, key: analysisKey(nextMode, nextGrid) };
       setResult(analysis);
       setSelectedCellKey(null);
       setSelectedColor(
@@ -90,7 +98,7 @@ export function useImageAverage() {
   }, []);
 
   const processFile = useCallback(
-    (nextFile: File) => {
+    (nextFile: File, onShow?: () => void) => {
       const fileError = validateImageFile(nextFile);
       if (fileError) {
         setError(fileError);
@@ -112,10 +120,19 @@ export function useImageAverage() {
       setFile(nextFile);
       setPreviewUrl(objectUrl);
       setSelectedCellKey(null);
+      // Forget the previous photo so nothing analyzes it under the new file's name.
+      imageRef.current = null;
 
       const img = new Image();
       img.onload = () => {
         if (generation !== generationRef.current) return;
+        // Reveal the result as one transition (and run onShow, e.g. scroll to top, inside it).
+        withTransition(() => {
+          showLoaded();
+          onShow?.();
+        });
+      };
+      const showLoaded = () => {
         setLoading(false);
 
         const dimError = validateImageDimensions(
@@ -154,6 +171,8 @@ export function useImageAverage() {
 
   useEffect(() => {
     if (!imageRef.current || !file) return;
+    const done = analyzedRef.current;
+    if (done && done.file === file && done.key === analysisKey(mode, gridSize)) return;
     try {
       runAnalysis(imageRef.current, file, mode, gridSize);
     } catch (err) {
@@ -184,6 +203,20 @@ export function useImageAverage() {
     };
   }, []);
 
+  /** Switch modes and re-analyze in the same render, so the change can animate. */
+  const changeMode = useCallback(
+    (nextMode: AverageMode) => {
+      setMode(nextMode);
+      if (!imageRef.current || !file) return;
+      try {
+        runAnalysis(imageRef.current, file, nextMode, gridSize);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Could not analyze that image");
+      }
+    },
+    [file, gridSize, runAnalysis]
+  );
+
   const selectCell = useCallback(
     (col: number, row: number, rgb: Rgb, hex: string) => {
       setSelectedCellKey(`${col},${row}`);
@@ -212,7 +245,7 @@ export function useImageAverage() {
 
   return {
     mode,
-    setMode,
+    setMode: changeMode,
     gridSize,
     setGridSize,
     file,

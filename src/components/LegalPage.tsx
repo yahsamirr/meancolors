@@ -160,8 +160,10 @@ function Terms() {
 
       <h2>7. Donations</h2>
       <p>
-        The donate button links straight to the {DONATION.org}. {SITE.author}{" "}
-        receives no money, commission or data from it.
+        The donate button links straight to the {DONATION.org}. {SITE.name} isn't
+        affiliated with or endorsed by them, and {SITE.author} receives no money,
+        commission or data from it. Whether a donation is tax-deductible is between
+        you and the charity.
       </p>
 
       <h2>8. Limits</h2>

@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { DeveloperFluff } from "../components/DeveloperFluff";
 import { Dropzone } from "../components/Dropzone";
 import { EnlargeOverlay, type EnlargeTarget } from "../components/EnlargeOverlay";
@@ -8,6 +8,7 @@ import { ResultCard } from "../components/ResultCard";
 import { SpatialMap } from "../components/SpatialMap";
 import type { useImageAverage } from "../hooks/useImageAverage";
 import { SAMPLES, sampleFile } from "../lib/samples";
+import { withTransition } from "../lib/transition";
 import type { SelectedColor } from "../types/color";
 
 type AveragePageProps = {
@@ -43,7 +44,7 @@ export function AveragePage({ imageAverage, savedHexes, onSave, onShare }: Avera
     selectedCellKey,
     error,
     loading,
-    processFile,
+    processFile: analyzeFile,
     selectCell,
     renameSelectedColor,
     clearImage,
@@ -56,6 +57,19 @@ export function AveragePage({ imageAverage, savedHexes, onSave, onShare }: Avera
     if (gridSize > maxCells) setGridSize(maxCells);
   }, [gridSize, maxCells, setGridSize]);
   const hasResult = Boolean(result && selectedColor && previewUrl);
+
+  // A new photo always starts from the top of the page, wherever you clicked.
+  const processFile = useCallback(
+    (next: File) => {
+      // Land at the top once the result shows, wherever the click came from.
+      analyzeFile(next, () => window.scrollTo({ top: 0, behavior: "auto" }));
+    },
+    [analyzeFile]
+  );
+
+  function switchMode(next: typeof mode) {
+    if (next !== mode) withTransition(() => setMode(next));
+  }
 
   // Paste an image from the clipboard anywhere on the page.
   useEffect(() => {
@@ -137,7 +151,7 @@ export function AveragePage({ imageAverage, savedHexes, onSave, onShare }: Avera
             role="radio"
             aria-checked={mode === "global"}
             className={`seg-btn${mode === "global" ? " is-active" : ""}`}
-            onClick={() => setMode("global")}
+            onClick={() => switchMode("global")}
           >
             Whole image
           </button>
@@ -146,7 +160,7 @@ export function AveragePage({ imageAverage, savedHexes, onSave, onShare }: Avera
             role="radio"
             aria-checked={mode === "spatial"}
             className={`seg-btn${mode === "spatial" ? " is-active" : ""}`}
-            onClick={() => setMode("spatial")}
+            onClick={() => switchMode("spatial")}
           >
             Grid
           </button>
@@ -182,7 +196,7 @@ export function AveragePage({ imageAverage, savedHexes, onSave, onShare }: Avera
           className="media"
           style={{ "--media-ratio": `${res.image.width} / ${res.image.height}` } as CSSProperties}
         >
-          <Polaroid caption={file?.name ?? "your photo"}>
+          <Polaroid caption={file?.name ?? "your photo"} className="vt-photo">
             <button
               type="button"
               className="media-btn"
@@ -195,7 +209,10 @@ export function AveragePage({ imageAverage, savedHexes, onSave, onShare }: Avera
             </button>
           </Polaroid>
           {res.spatial ? (
-            <Polaroid caption={`${res.spatial.cols} × ${res.spatial.rows} grid. Select a cell`}>
+            <Polaroid
+              caption={`${res.spatial.cols} × ${res.spatial.rows} grid. Select a cell`}
+              className="vt-grid"
+            >
               <SpatialMap
                 cells={res.spatial.cells}
                 cols={res.spatial.cols}

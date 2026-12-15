@@ -109,16 +109,29 @@ function slug(text: string) {
     .slice(0, 32) || "color";
 }
 
+/**
+ * CSS custom properties, one per swatch, named after the swatch:
+ *
+ *   :root {
+ *     --muted-rose: #804867;
+ *     --muted-rose-rgb: 128 72 103;
+ *   }
+ *
+ * The `-rgb` channels work with modern color syntax for transparency:
+ * `rgb(var(--muted-rose-rgb) / 50%)`. Names are unique even when two swatches
+ * share a name, or a name already ends in a number.
+ */
 export function paletteToCss(colors: SelectedColor[]) {
-  const seen = new Map<string, number>();
-  const lines = colors.map((c) => {
-    let key = slug(colorLabel(c));
-    const n = (seen.get(key) ?? 0) + 1;
-    seen.set(key, n);
-    if (n > 1) key = `${key}-${n}`;
-    return `  --${key}: ${formatHex(c.hex)};`;
+  const used = new Set<string>();
+  const blocks = colors.map((c) => {
+    const base = slug(colorLabel(c));
+    let key = base;
+    for (let n = 2; used.has(key); n += 1) key = `${base}-${n}`;
+    used.add(key);
+    const { r, g, b } = c.rgb;
+    return `  --${key}: ${c.hex.toLowerCase()};\n  --${key}-rgb: ${r} ${g} ${b};`;
   });
-  return `:root {\n${lines.join("\n")}\n}`;
+  return `:root {\n${blocks.join("\n\n")}\n}\n`;
 }
 
 export function paletteToJson(colors: SelectedColor[]) {

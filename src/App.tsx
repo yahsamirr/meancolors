@@ -9,6 +9,7 @@ import { useSwatches } from "./hooks/useSwatches";
 import { useImageAverage } from "./hooks/useImageAverage";
 import { colorLabel } from "./lib/color";
 import { decodePaletteHash, isPaletteHash } from "./lib/share";
+import { withTransition } from "./lib/transition";
 import { AveragePage } from "./pages/AveragePage";
 import { SwatchesPage } from "./pages/SwatchesPage";
 import type { AppPage, SelectedColor } from "./types/color";
@@ -42,12 +43,15 @@ export default function App() {
   const imageAverage = useImageAverage();
   const { replaceColors } = swatches;
 
+  // Page changes cross-fade (View Transitions) and always land at the top.
   const navigate = useCallback((next: AppPage) => {
-    setPage(next);
     if (window.location.hash !== HASH_FOR[next]) {
       window.history.pushState(null, "", HASH_FOR[next]);
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    withTransition(() => {
+      setPage(next);
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
   }, []);
 
   // Import a palette from a shared link, then tidy the URL.

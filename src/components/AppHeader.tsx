@@ -44,6 +44,7 @@ export function AppHeader({ page, swatchCount, onNavigate }: AppHeaderProps) {
               }}
             >
               {tab.label}
+              {page === tab.id ? <span className="tab-line" aria-hidden="true" /> : null}
               {tab.id === "swatches" && swatchCount > 0 ? (
                 <span className="tab-badge" key={swatchCount} aria-label={`${swatchCount} saved`}>
                   {swatchCount}

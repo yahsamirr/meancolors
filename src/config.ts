@@ -7,7 +7,7 @@ export const SITE = {
   repoUrl: "https://github.com/yahsamirr/meancolors",
   tagline: "Find the true average color of any photo.",
   author: "Yousef Samir",
-  authorUrl: "https://github.com/yahsamirr",
+  authorUrl: "https://yousefsamir.com",
 } as const;
 
 /**
